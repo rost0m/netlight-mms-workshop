@@ -1,6 +1,7 @@
-const { Injectable } = require('@nestjs/common');
+import { Injectable } from '@nestjs/common';
+import { Product } from './dto/product.dto';
 
-const products = [
+const products: Product[] = [
   {
     id: 1,
     name: 'Wireless Headphones',
@@ -88,14 +89,12 @@ const products = [
 ];
 
 @Injectable()
-class ProductsService {
-  findAll() {
+export class ProductsService {
+  findAll(): Product[] {
     return products;
   }
 
-  findOne(id) {
+  findOne(id: string): Product | null {
     return products.find((p) => p.id === Number(id)) ?? null;
   }
 }
-
-module.exports = { ProductsService };
