@@ -1,9 +1,10 @@
-import { ShoppingCart, Search, MapPin, Heart } from "lucide-react";
+import { Search, MapPin, Heart } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 
 import { Button } from "@/ui";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/shared";
+import { CartButton } from "./CartButton";
 
 const navLinks = [
   { label: "Smartphones", href: "/products" },
@@ -58,12 +59,7 @@ export const Header = () => {
           <Button variant="ghost" size="icon" aria-label="Wishlist">
             <Heart className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon" className="relative" aria-label="Cart">
-            <ShoppingCart className="h-5 w-5" />
-            <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white">
-              0
-            </span>
-          </Button>
+          <CartButton />
         </div>
       </div>
 
