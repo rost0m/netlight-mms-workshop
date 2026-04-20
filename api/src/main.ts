@@ -27,6 +27,7 @@ async function bootstrap(): Promise<void> {
 
   const port = process.env.PORT || 3001;
   await app.listen(port);
+  // eslint-disable-next-line no-console
   console.log(`Application is running on: http://localhost:${port}`);
 }
 
