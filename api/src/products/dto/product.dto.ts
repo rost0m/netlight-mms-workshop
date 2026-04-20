@@ -1,10 +1,12 @@
-export interface Product {
-  id: number;
-  name: string;
-  price: number;
-  originalPrice?: number;
-  category: string;
-  description: string;
-  image: string;
-  badge?: string;
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+
+export class Product {
+  @ApiProperty() id!: number;
+  @ApiProperty() name!: string;
+  @ApiProperty() price!: number;
+  @ApiPropertyOptional() originalPrice?: number;
+  @ApiProperty() category!: string;
+  @ApiProperty() description!: string;
+  @ApiProperty() image!: string;
+  @ApiPropertyOptional() badge?: string;
 }
