@@ -23,7 +23,7 @@ Available endpoints:
 
 ## Frontend (Next.js)
 
-Create `my-project/.env` before starting the dev server:
+Create `frontend/.env` before starting the dev server:
 
 ```env
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -35,7 +35,7 @@ NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 > `NEXT_PUBLIC_GA_ID` is optional for local development. `NEXT_PUBLIC_GITHUB_URL` is required — update it to your actual repo URL.
 
 ```bash
-cd my-project
+cd frontend
 npm install
 npm run dev
 ```

@@ -70,8 +70,8 @@ To run this project locally, follow the steps below.
 ### Installation
 
 ```bash
-git clone --depth=1 https://github.com/virastack/nextjs-boilerplate my-project
-cd my-project
+git clone --depth=1 https://github.com/virastack/nextjs-boilerplate frontend
+cd frontend
 npm install
 npm run dev
 ```
