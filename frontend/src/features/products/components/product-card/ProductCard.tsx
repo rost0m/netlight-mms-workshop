@@ -1,9 +1,12 @@
+"use client";
+
 import Image from "next/image";
 
 import { ShoppingCart } from "lucide-react";
 
 import type { ElectronicProduct } from "@/features/products/data/electronics-data";
 
+import { useAddToCart } from "@/features/cart/hooks/use-cart-mutations";
 import { Button, Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/ui";
 
 type Props = {
@@ -11,6 +14,8 @@ type Props = {
 };
 
 export function ProductCard({ product }: Props) {
+  const { mutate: addToCart, isPending } = useAddToCart();
+
   return (
     <Card className="flex flex-col justify-between gap-0 overflow-hidden">
       <div className="relative h-48 w-full">
@@ -47,7 +52,12 @@ export function ProductCard({ product }: Props) {
             </span>
           )}
         </div>
-        <Button size="sm" variant="outline">
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => addToCart({ productId: product.id })}
+          disabled={isPending}
+        >
           <ShoppingCart className="h-4 w-4" aria-hidden="true" />
           Add to Cart
         </Button>
