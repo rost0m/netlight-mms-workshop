@@ -1,7 +1,12 @@
+"use client";
+
 import { ShoppingCart, Search, MapPin, Heart } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 
+import { CartDrawer } from "@/features/cart/components/cart-drawer";
+import { useCart } from "@/features/cart/hooks/use-cart";
+import { useCartStore } from "@/features/cart/stores/cart.store";
 import { Button } from "@/ui";
 import { LocaleSwitcher, ThemeSwitcher } from "@/components/shared";
 
@@ -14,6 +19,10 @@ const navLinks = [
 ];
 
 export const Header = () => {
+  const { toggleCart } = useCartStore();
+  const { data: cart } = useCart();
+  const itemCount = cart?.items.reduce((sum, i) => sum + i.quantity, 0) ?? 0;
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background shadow-sm">
       {/* Top utility bar */}
@@ -58,11 +67,13 @@ export const Header = () => {
           <Button variant="ghost" size="icon" aria-label="Wishlist">
             <Heart className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon" className="relative" aria-label="Cart">
+          <Button variant="ghost" size="icon" className="relative" aria-label="Cart" onClick={toggleCart}>
             <ShoppingCart className="h-5 w-5" />
-            <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white">
-              0
-            </span>
+            {itemCount > 0 && (
+              <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white">
+                {itemCount}
+              </span>
+            )}
           </Button>
         </div>
       </div>
@@ -82,6 +93,7 @@ export const Header = () => {
           ))}
         </div>
       </div>
+      <CartDrawer />
     </header>
   );
 };
